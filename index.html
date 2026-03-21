@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiff Royal Infirmary - Patient Guide</title>
+
+    <!-- NHS UK Frontend CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nhsuk-frontend@8.2.0/dist/nhsuk.min.css">
+
+    <!-- Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Skip link -->
+    <a class="nhsuk-skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="nhsuk-header" role="banner">
+        <div class="nhsuk-width-container nhsuk-header__container">
+            <div class="nhsuk-header__logo">
+                <span class="nhsuk-header__text">Cardiff Royal Infirmary</span>
+            </div>
+            <!-- Language Selector -->
+            <div class="language-selector">
+                <label for="language-select" class="language-label">Translate:</label>
+                <select id="language-select" class="language-dropdown">
+                    <option value="en">English</option>
+                    <option value="cy">Cymraeg (Welsh)</option>
+                    <option value="ar">العربية (Arabic)</option>
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="pl">Polski (Polish)</option>
+                    <option value="zh-CN">中文 (Chinese)</option>
+                    <option value="so">Soomaali (Somali)</option>
+                    <option value="bn">বাংলা (Bengali)</option>
+                    <option value="hi">हिन्दी (Hindi)</option>
+                    <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="nhsuk-main-wrapper" id="main-content" role="main">
+        <div class="nhsuk-width-container">
+            <div class="nhsuk-panel nhsuk-panel--confirmation">
+                <h1 class="nhsuk-panel__title">Welcome to Cardiff Royal Infirmary</h1>
+            </div>
+
+            <!-- Accordion Container -->
+            <div class="accordion-container" role="region" aria-label="Patient Information">
+
+                <!-- Section 1: Welcome -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" aria-expanded="true" aria-controls="section-1-content">
+                            <span class="accordion-icon">▼</span>
+                            Welcome & What We Need You To Do
+                        </button>
+                    </h2>
+                    <div id="section-1-content" class="accordion-content" style="display: block;">
+                        <div class="accordion-body">
+                            <p>Welcome to Cardiff Royal Infirmary. We're here to provide you with excellent healthcare
+                                services in a comfortable and welcoming environment.</p>
+
+                            <h3>Before Your Visit</h3>
+                            <p>To help us serve you better, please:</p>
+                            <ul class="nhsuk-list nhsuk-list--bullet">
+                                <li>Arrive 10-15 minutes early to check in at reception</li>
+                                <li>Bring your NHS card and any relevant medical documents</li>
+                                <li>Let us know if you have any accessibility needs</li>
+                                <li>Use the sign-in machine at the main entrance (see Section 2 for instructions)</li>
+                            </ul>
+
+                            <div class="nhsuk-inset-text">
+                                <span class="nhsuk-u-visually-hidden">Important: </span>
+                                <p><strong>Opening Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM</p>
+                                <p><strong>Phone:</strong> 029 XXXX XXXX</p>
+                                <p><strong>Address:</strong> Cardiff Royal Infirmary, Newport Road, Cardiff, CF24 3UJ
+                                </p>
+                            </div>
+
+                            <h3>What to Expect</h3>
+                            <p>During your visit, you'll check in at reception, wait in our comfortable waiting area,
+                                and then be called for your appointment. Our staff are here to help if you need any
+                                assistance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Getting Here -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" aria-expanded="false" aria-controls="section-2-content">
+                            <span class="accordion-icon">▶</span>
+                            Getting Here
+                        </button>
+                    </h2>
+                    <div id="section-2-content" class="accordion-content" style="display: none;">
+                        <div class="accordion-body">
+
+                            <!-- Element 1: Directions Map with Geolocation -->
+                            <div class="getting-here-element">
+                                <h3>Element 1: Directions</h3>
+                                <p>Use the map below to get directions to Cardiff Royal Infirmary from your current
+                                    location.</p>
+                                <div id="directions-map" class="clinic-map"></div>
+                                <p><small>Click "Get Directions" button to enable location services and see directions
+                                        from your current location.</small></p>
+                                <button class="nhsuk-button nhsuk-u-margin-top-2" id="get-directions-btn">Get Directions
+                                    to Hospital</button>
+                            </div>
+
+                            <!-- Element 2: Hospital Layout & Video -->
+                            <div class="getting-here-element">
+                                <h3>Element 2: Hospital Layout & Walkthrough</h3>
+                                <p>Explore our hospital layout and watch a video walkthrough of key facilities.</p>
+
+                                <div class="hospital-layout-section">
+                                    <h4>Hospital Layout Map</h4>
+                                    <img src="placeholder-hospital-layout.png"
+                                        alt="Hospital floor plan showing reception, waiting areas, and departments"
+                                        class="hospital-layout-image" />
+                                    <p><small>This is a static map of our hospital layout. For a detailed walkthrough,
+                                            watch the video below.</small></p>
+                                </div>
+
+                                <div class="video-container">
+                                    <h4>Clinic Walkthrough Video</h4>
+                                    <!-- Vimeo video embed - Replace VIDEO_ID with your actual Vimeo video ID -->
+                                    <iframe src="walkthrough-video.mp4" width="100%" height="660" frameborder="0"
+                                        allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                                    <p><small>Video showing our hospital layout and key facilities. No
+                                            advertisements.</small></p>
+                                </div>
+                            </div>
+
+                            <!-- Element 3: Contact & Sign-in Instructions -->
+                            <div class="getting-here-element">
+                                <h3>Element 3: Contact Details & Sign-in Instructions</h3>
+
+                                <div class="nhsuk-inset-text">
+                                    <h4>Contact Information</h4>
+                                    <p><strong>Cardiff Royal Infirmary</strong><br>
+                                        Newport Road<br>
+                                        Cardiff, CF24 3UJ</p>
+
+                                    <p><strong>Phone:</strong> 029 XXXX XXXX<br>
+                                        <strong>Email:</strong> info@cardi.wales.nhs.uk
+                                    </p>
+                                </div>
+
+                                <details class="nhsuk-details">
+                                    <summary class="nhsuk-details__summary">
+                                        <span class="nhsuk-details__summary-text">
+                                            How to Use the Sign-in Machine
+                                        </span>
+                                    </summary>
+                                    <div class="nhsuk-details__text">
+                                        <ol class="nhsuk-list nhsuk-list--number">
+                                            <li>Look for the digital touch screen at the main entrance</li>
+                                            <li>Touch "Check In" on the screen</li>
+                                            <li>Enter your NHS number or date of birth</li>
+                                            <li>Select your clinic or department</li>
+                                            <li>The machine will print a receipt with your location</li>
+                                            <li>Follow the directions to your appointment area</li>
+                                        </ol>
+                                        <p><strong>If you need help:</strong> Staff at reception are always available to
+                                            assist you.</p>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Additional Resources -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" aria-expanded="false" aria-controls="section-3-content">
+                            <span class="accordion-icon">▶</span>
+                            Additional Resources
+                        </button>
+                    </h2>
+                    <div id="section-3-content" class="accordion-content" style="display: none;">
+                        <div class="accordion-body">
+                            <p>This section is reserved for additional information. More resources coming soon.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer role="contentinfo">
+        <div class="nhsuk-width-container">
+            <p><small>Cardiff Royal Infirmary Patient Information Guide | Version 1.0</small></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Google Translate Widget -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,cy,ar,ur,pl,zh-CN,so,bn,hi,pa',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript"
+        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <!-- Hidden Google Translate element -->
+    <div id="google_translate_element" style="display: none;"></div>
+</body>
+
+</html>

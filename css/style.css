@@ -1,0 +1,1113 @@
+/* Custom styles for Find My Clinic app */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+    color: #212b32;
+    background-color: #f8f9fa;
+}
+
+/* Header and Layout */
+.nhsuk-header {
+    background-color: #005eb8;
+    border-bottom: 4px solid #005eb8;
+}
+
+.nhsuk-header__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nhsuk-header__text {
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    padding: 8px 0;
+}
+
+/* Language Selector */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.language-label {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.language-dropdown {
+    background-color: white;
+    border: 2px solid white;
+    border-radius: 4px;
+    color: #005eb8;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+}
+
+.language-dropdown:focus {
+    outline: 3px solid #ffbf47;
+    outline-offset: 0;
+}
+
+.language-dropdown:hover {
+    background-color: #f8f9fa;
+    border-color: #f8f9fa;
+    color: #005eb8;
+}
+
+.language-dropdown option {
+    background-color: white;
+    color: #212b32;
+}
+
+.nhsuk-main-wrapper {
+    padding: 32px 0;
+    min-height: calc(100vh - 300px);
+}
+
+/* ===== ACCORDION STYLES ===== */
+
+.accordion-container {
+    margin: 32px 0;
+}
+
+.accordion-item {
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    background-color: white;
+    overflow: hidden;
+}
+
+.accordion-header {
+    margin: 0;
+    padding: 0;
+}
+
+.accordion-button {
+    width: 100%;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #212b32;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    transition: background-color 0.2s ease;
+}
+
+.accordion-button:hover {
+    background-color: #e8edee;
+}
+
+.accordion-button:focus {
+    outline: 3px solid #ffbf47;
+    outline-offset: 0;
+}
+
+.accordion-button[aria-expanded="true"] {
+    background-color: #005eb8;
+    color: white;
+}
+
+.accordion-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-left: 12px;
+    font-size: 12px;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.accordion-button[aria-expanded="true"] .accordion-icon {
+    transform: rotate(0deg);
+}
+
+.accordion-button[aria-expanded="false"] .accordion-icon {
+    transform: rotate(0deg);
+}
+
+.accordion-content {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.accordion-body {
+    padding: 24px;
+    border-top: 1px solid #d8dde0;
+}
+
+.accordion-body h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    color: #212b32;
+}
+
+.accordion-body h3:first-child {
+    margin-top: 0;
+}
+
+.accordion-body h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 16px 0 8px 0;
+    color: #212b32;
+}
+
+.accordion-body p {
+    margin: 0 0 16px 0;
+}
+
+/* Getting Here Element Styling */
+.getting-here-element {
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 2px solid #d8dde0;
+}
+
+.getting-here-element:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Hospital Layout Image */
+.hospital-layout-image {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin: 16px 0;
+}
+
+/* Video Container */
+.video-container {
+    margin: 24px 0;
+    border: 1px solid #d8dde0;
+    padding: 16px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.video-container iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.video-container p {
+    margin-top: 12px;
+    color: #616d7d;
+    font-size: 14px;
+}
+
+/* Map Container */
+.clinic-map {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin: 24px 0;
+    background-color: #f8f9fa;
+}
+
+/* Make map responsive */
+@media (max-width: 768px) {
+    .clinic-map {
+        height: 350px;
+    }
+}
+
+/* Panel Styling */
+.nhsuk-panel {
+    margin-bottom: 32px;
+}
+
+.nhsuk-panel--confirmation {
+    background-color: #00703c;
+    color: white;
+    padding: 24px;
+    border-radius: 4px;
+}
+
+.nhsuk-panel--confirmation .nhsuk-panel__title {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Action Links */
+.nhsuk-action-link {
+    margin: 24px 0;
+    padding: 16px;
+    background-color: white;
+    border-left: 4px solid #005eb8;
+    border-radius: 2px;
+}
+
+.nhsuk-action-link__link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #005eb8;
+}
+
+.nhsuk-action-link__link:hover {
+    color: #003a99;
+}
+
+.nhsuk-action-link__text {
+    margin-left: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Button Styling */
+.nhsuk-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nhsuk-button--primary {
+    background-color: #005eb8;
+    color: white;
+}
+
+.nhsuk-button--primary:hover {
+    background-color: #003a99;
+}
+
+.nhsuk-button--secondary {
+    background-color: #e8edee;
+    color: #212b32;
+    border: 2px solid #212b32;
+}
+
+.nhsuk-button--secondary:hover {
+    background-color: #e2e8eb;
+}
+
+/* Care Cards */
+.nhsuk-care-card {
+    margin-bottom: 24px;
+    border-left: 4px solid #d8dde0;
+    padding: 16px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.nhsuk-care-card--primary {
+    border-left-color: #005eb8;
+}
+
+.nhsuk-care-card--urgent {
+    border-left-color: #b1040e;
+    background-color: #fff7f5;
+}
+
+.nhsuk-care-card__heading {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #212b32;
+}
+
+/* Inset Text */
+.nhsuk-inset-text {
+    border-left: 4px solid #005eb8;
+    padding: 16px;
+    background-color: #f8f9fa;
+    margin: 24px 0;
+}
+
+.nhsuk-inset-text p {
+    margin: 8px 0;
+}
+
+/* Lists */
+.nhsuk-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.nhsuk-list--bullet li {
+    margin-left: 24px;
+    margin-bottom: 8px;
+}
+
+.nhsuk-list--bullet li:before {
+    content: "•";
+    margin-left: -16px;
+    margin-right: 12px;
+    font-weight: 700;
+}
+
+.nhsuk-list--number {
+    margin-left: 20px;
+}
+
+.nhsuk-list--number li {
+    margin-bottom: 8px;
+    list-style-type: decimal;
+}
+
+/* Related Navigation */
+.nhsuk-related-nav {
+    background-color: white;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+}
+
+.nhsuk-related-nav__heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.nhsuk-related-nav a {
+    color: #005eb8;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+}
+
+.nhsuk-related-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Details/Accordion */
+.nhsuk-details {
+    background-color: white;
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.nhsuk-details__summary {
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #005eb8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nhsuk-details__summary:hover {
+    background-color: #f8f9fa;
+}
+
+.nhsuk-details__summary-text {
+    flex: 1;
+}
+
+.nhsuk-details__text {
+    padding: 0 16px 16px 16px;
+}
+
+.nhsuk-details__text p {
+    margin: 12px 0;
+}
+
+/* Breadcrumb */
+.nhsuk-breadcrumb {
+    background-color: white;
+    padding: 16px 0;
+    border-bottom: 1px solid #d8dde0;
+}
+
+.nhsuk-breadcrumb__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nhsuk-breadcrumb__item {
+    margin-right: 0;
+}
+
+.nhsuk-breadcrumb__item:not(:last-child):after {
+    content: " / ";
+    margin: 0 8px;
+    color: #616d7d;
+}
+
+.nhsuk-breadcrumb__link {
+    color: #005eb8;
+    text-decoration: none;
+}
+
+.nhsuk-breadcrumb__link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #d8dde0;
+    padding: 32px 0;
+    margin-top: 48px;
+}
+
+.nhsuk-footer {
+    border-top: 0;
+}
+
+.nhsuk-footer__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.nhsuk-footer__list-item-link {
+    color: #005eb8;
+    text-decoration: none;
+}
+
+.nhsuk-footer__list-item-link:hover {
+    text-decoration: underline;
+}
+
+/* Utility Classes */
+.nhsuk-u-margin-top-2 {
+    margin-top: 16px;
+}
+
+.nhsuk-u-margin-top-4 {
+    margin-top: 32px;
+}
+
+.nhsuk-u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Grid System */
+.nhsuk-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.nhsuk-grid-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.nhsuk-grid-column-one-third {
+    grid-column: span 1;
+}
+
+.nhsuk-grid-column-two-thirds {
+    grid-column: span 2;
+}
+
+.nhsuk-grid-column-full {
+    grid-column: span 3;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .nhsuk-grid-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .nhsuk-grid-column-one-third,
+    .nhsuk-grid-column-two-thirds,
+    .nhsuk-grid-column-full {
+        grid-column: span 1;
+    }
+
+    .nhsuk-header__text {
+        font-size: 18px;
+    }
+
+    .nhsuk-panel--confirmation .nhsuk-panel__title {
+        font-size: 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .clinic-map {
+        height: 300px;
+    }
+
+    .accordion-button {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .accordion-body {
+        padding: 16px;
+    }
+
+    /* Language selector mobile styling */
+    .nhsuk-header__container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .language-selector {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .language-dropdown {
+        flex: 1;
+        min-width: auto;
+    }
+}
+
+/* Skip Link */
+.nhsuk-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #005eb8;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.nhsuk-skip-link:focus {
+    top: 0;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #212b32;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 24px 0 16px 0;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 24px 0 12px 0;
+}
+
+h3 {
+    font-size: 20px;
+    margin: 16px 0 12px 0;
+}
+
+p {
+    margin: 0 0 16px 0;
+}
+
+a {
+    color: #005eb8;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #003a99;
+}
+
+/* Print Styles */
+@media print {
+    footer {
+        display: none;
+    }
+
+    .nhsuk-breadcrumb {
+        display: none;
+    }
+}
+
+/* Video Container */
+.video-container {
+    margin: 24px 0;
+    border: 1px solid #d8dde0;
+    padding: 16px;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.video-container iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.video-container p {
+    margin-top: 12px;
+    color: #616d7d;
+    font-size: 14px;
+}
+
+/* Map Container */
+.clinic-map {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin: 24px 0;
+    background-color: #f8f9fa;
+}
+
+/* Make map responsive */
+@media (max-width: 768px) {
+    .clinic-map {
+        height: 350px;
+    }
+}
+
+/* Panel Styling */
+.nhsuk-panel {
+    margin-bottom: 32px;
+}
+
+.nhsuk-panel--confirmation {
+    background-color: #00703c;
+    color: white;
+    padding: 24px;
+    border-radius: 4px;
+}
+
+.nhsuk-panel--confirmation .nhsuk-panel__title {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Action Links */
+.nhsuk-action-link {
+    margin: 24px 0;
+    padding: 16px;
+    background-color: white;
+    border-left: 4px solid #005eb8;
+    border-radius: 2px;
+}
+
+.nhsuk-action-link__link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #005eb8;
+}
+
+.nhsuk-action-link__link:hover {
+    color: #003a99;
+}
+
+.nhsuk-action-link__text {
+    margin-left: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Button Styling */
+.nhsuk-button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nhsuk-button--primary {
+    background-color: #005eb8;
+    color: white;
+}
+
+.nhsuk-button--primary:hover {
+    background-color: #003a99;
+}
+
+.nhsuk-button--secondary {
+    background-color: #e8edee;
+    color: #212b32;
+    border: 2px solid #212b32;
+}
+
+.nhsuk-button--secondary:hover {
+    background-color: #e2e8eb;
+}
+
+/* Care Cards */
+.nhsuk-care-card {
+    margin-bottom: 24px;
+    border-left: 4px solid #d8dde0;
+    padding: 16px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+.nhsuk-care-card--primary {
+    border-left-color: #005eb8;
+}
+
+.nhsuk-care-card--urgent {
+    border-left-color: #b1040e;
+    background-color: #fff7f5;
+}
+
+.nhsuk-care-card__heading {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #212b32;
+}
+
+/* Inset Text */
+.nhsuk-inset-text {
+    border-left: 4px solid #005eb8;
+    padding: 16px;
+    background-color: #f8f9fa;
+    margin: 24px 0;
+}
+
+.nhsuk-inset-text p {
+    margin: 8px 0;
+}
+
+/* Lists */
+.nhsuk-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.nhsuk-list--bullet li {
+    margin-left: 24px;
+    margin-bottom: 8px;
+}
+
+.nhsuk-list--bullet li:before {
+    content: "•";
+    margin-left: -16px;
+    margin-right: 12px;
+    font-weight: 700;
+}
+
+/* Related Navigation */
+.nhsuk-related-nav {
+    background-color: white;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+}
+
+.nhsuk-related-nav__heading {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.nhsuk-related-nav a {
+    color: #005eb8;
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+}
+
+.nhsuk-related-nav a:hover {
+    text-decoration: underline;
+}
+
+/* Details/Accordion */
+.nhsuk-details {
+    background-color: white;
+    border: 1px solid #d8dde0;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.nhsuk-details__summary {
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #005eb8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nhsuk-details__summary:hover {
+    background-color: #f8f9fa;
+}
+
+.nhsuk-details__summary-text {
+    flex: 1;
+}
+
+.nhsuk-details__text {
+    padding: 0 16px 16px 16px;
+}
+
+.nhsuk-details__text p {
+    margin: 12px 0;
+}
+
+/* Breadcrumb */
+.nhsuk-breadcrumb {
+    background-color: white;
+    padding: 16px 0;
+    border-bottom: 1px solid #d8dde0;
+}
+
+.nhsuk-breadcrumb__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.nhsuk-breadcrumb__item {
+    margin-right: 0;
+}
+
+.nhsuk-breadcrumb__item:not(:last-child):after {
+    content: " / ";
+    margin: 0 8px;
+    color: #616d7d;
+}
+
+.nhsuk-breadcrumb__link {
+    color: #005eb8;
+    text-decoration: none;
+}
+
+.nhsuk-breadcrumb__link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background-color: #f8f9fa;
+    border-top: 1px solid #d8dde0;
+    padding: 32px 0;
+    margin-top: 48px;
+}
+
+.nhsuk-footer {
+    border-top: 0;
+}
+
+.nhsuk-footer__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.nhsuk-footer__list-item-link {
+    color: #005eb8;
+    text-decoration: none;
+}
+
+.nhsuk-footer__list-item-link:hover {
+    text-decoration: underline;
+}
+
+/* Utility Classes */
+.nhsuk-u-margin-top-4 {
+    margin-top: 32px;
+}
+
+.nhsuk-u-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Grid System */
+.nhsuk-width-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.nhsuk-grid-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.nhsuk-grid-column-one-third {
+    grid-column: span 1;
+}
+
+.nhsuk-grid-column-two-thirds {
+    grid-column: span 2;
+}
+
+.nhsuk-grid-column-full {
+    grid-column: span 3;
+}
+
+/* Responsive Grid */
+@media (max-width: 768px) {
+    .nhsuk-grid-row {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .nhsuk-grid-column-one-third,
+    .nhsuk-grid-column-two-thirds,
+    .nhsuk-grid-column-full {
+        grid-column: span 1;
+    }
+
+    .nhsuk-header__text {
+        font-size: 18px;
+    }
+
+    .nhsuk-panel--confirmation .nhsuk-panel__title {
+        font-size: 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .clinic-map {
+        height: 300px;
+    }
+}
+
+/* Skip Link */
+.nhsuk-skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #005eb8;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.nhsuk-skip-link:focus {
+    top: 0;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #212b32;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 24px 0 16px 0;
+}
+
+h2 {
+    font-size: 24px;
+    margin: 24px 0 12px 0;
+}
+
+h3 {
+    font-size: 20px;
+    margin: 16px 0 12px 0;
+}
+
+p {
+    margin: 0 0 16px 0;
+}
+
+a {
+    color: #005eb8;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #003a99;
+}
+
+/* Print Styles */
+@media print {
+    footer {
+        display: none;
+    }
+
+    .nhsuk-breadcrumb {
+        display: none;
+    }
+}
