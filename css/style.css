@@ -212,10 +212,25 @@ body {
     border-radius: 4px;
 }
 
+.clinic-video,
 .video-container iframe {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 360px;
+    max-height: 80vh;
+    border: 0;
     display: block;
+}
+
+.video-controls {
+    margin: 12px 0 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.video-controls button {
+    min-width: 120px;
 }
 
 .video-container p {
@@ -686,10 +701,25 @@ a:hover {
     border-radius: 4px;
 }
 
+.clinic-video,
 .video-container iframe {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 360px;
+    max-height: 80vh;
+    border: 0;
     display: block;
+}
+
+.video-controls {
+    margin: 12px 0 0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.video-controls button {
+    min-width: 120px;
 }
 
 .video-container p {
@@ -1110,4 +1140,41 @@ a:hover {
     .nhsuk-breadcrumb {
         display: none;
     }
+}
+/* Resource Items */
+.resource-item {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #d8dde0;
+}
+
+.resource-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.resource-item h4 {
+    color: #005eb8;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.resource-item p {
+    margin-bottom: 12px;
+}
+
+/* Alpha Banner */
+.alpha-banner {
+    background-color: #ffc300;
+    border-bottom: 3px solid #ffb300;
+    padding: 12px 0;
+}
+
+.alpha-banner-content {
+    font-weight: 600;
+    font-size: 14px;
+    color: #212b32;
+    padding: 0 16px;
 }

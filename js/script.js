@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeAccordion();
     setupGeolocationButton();
     setupLanguageSelector();
+    setupVideoControls();
     logPageLoad();
 });
 
@@ -55,7 +56,49 @@ function initializeAccordion() {
         });
     });
 }
+function setupGeolocationButton() {
+    const button = document.getElementById('get-directions-btn');
+    if (!button) return;
 
+    button.addEventListener('click', getDirectionsFromUserLocation);
+}
+
+function setupVideoControls() {
+    const video = document.getElementById('walkthrough-video');
+    const playBtn = document.getElementById('play-video-btn');
+    const pauseBtn = document.getElementById('pause-video-btn');
+
+    if (!video || !playBtn || !pauseBtn) return;
+
+    playBtn.addEventListener('click', () => {
+        video.play().catch(error => console.error('Play failed:', error));
+        playBtn.disabled = true;
+        pauseBtn.disabled = false;
+    });
+
+    pauseBtn.addEventListener('click', () => {
+        video.pause();
+        playBtn.disabled = false;
+        pauseBtn.disabled = true;
+    });
+
+    video.addEventListener('play', () => {
+        playBtn.disabled = true;
+        pauseBtn.disabled = false;
+    });
+
+    video.addEventListener('pause', () => {
+        if (video.currentTime < video.duration) {
+            playBtn.disabled = false;
+            pauseBtn.disabled = true;
+        }
+    });
+
+    video.addEventListener('ended', () => {
+        playBtn.disabled = false;
+        pauseBtn.disabled = true;
+    });
+}
 /**
  * Initialize Directions Map with Geolocation
  */
