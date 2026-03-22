@@ -102,10 +102,10 @@ body {
 .accordion-button {
     width: 100%;
     padding: 16px;
-    background-color: #f8f9fa;
+    background-color: #d8dde0;
     border: none;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 700;
     color: #212b32;
     cursor: pointer;
     display: flex;
@@ -116,7 +116,7 @@ body {
 }
 
 .accordion-button:hover {
-    background-color: #e8edee;
+    background-color: #c4c9cc;
 }
 
 .accordion-button:focus {
@@ -146,7 +146,7 @@ body {
 }
 
 .accordion-button[aria-expanded="false"] .accordion-icon {
-    transform: rotate(0deg);
+    transform: rotate(270deg);
 }
 
 .accordion-content {
@@ -1141,6 +1141,7 @@ a:hover {
         display: none;
     }
 }
+
 /* Resource Items */
 .resource-item {
     margin-bottom: 24px;
@@ -1177,4 +1178,147 @@ a:hover {
     font-size: 14px;
     color: #212b32;
     padding: 0 16px;
+}
+
+
+/* Alpha Banner Link */
+.alpha-link {
+    color: #212b32;
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.alpha-link:hover {
+    color: #005eb8;
+}
+
+/* Quick Actions Bar */
+.quick-actions-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+    border: 1px solid #d8dde0;
+    flex-wrap: wrap;
+}
+
+.quick-action-btn {
+    flex: 1;
+    min-width: 200px;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .quick-actions-bar {
+        flex-direction: column;
+    }
+
+    .quick-action-btn {
+        width: 100%;
+    }
+}
+
+/* Getting Here Cards */
+.getting-here-card {
+    background-color: white;
+    border: 1px solid #d8dde0;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: #005eb8;
+    color: white;
+    padding: 16px 20px;
+    border-bottom: 1px solid #d8dde0;
+}
+
+.card-title {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.white-text {
+    color: white !important;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-actions {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f8f9fa;
+}
+
+/* Contact Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.contact-info h4,
+.checkin-info h4 {
+    color: #005eb8;
+    margin-bottom: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Google Translate Widget Styling */
+.google-translate-container {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+.google-translate-container .goog-te-gadget {
+    font-size: 12px !important;
+    margin: 0 !important;
+}
+
+.google-translate-container .goog-te-combo {
+    background-color: white !important;
+    border: 1px solid #d8dde0 !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    color: #005eb8 !important;
+}
+
+.google-translate-container .goog-te-banner-frame {
+    display: none !important;
+}
+
+.google-translate-container .goog-te-menu-frame {
+    border: 1px solid #d8dde0 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Hide custom language selector since we have Google Translate widget */
+.language-selector {
+    display: none;
 }

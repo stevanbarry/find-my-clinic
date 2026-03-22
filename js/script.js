@@ -67,8 +67,9 @@ function setupVideoControls() {
     const video = document.getElementById('walkthrough-video');
     const playBtn = document.getElementById('play-video-btn');
     const pauseBtn = document.getElementById('pause-video-btn');
+    const restartBtn = document.getElementById('restart-video-btn');
 
-    if (!video || !playBtn || !pauseBtn) return;
+    if (!video || !playBtn || !pauseBtn || !restartBtn) return;
 
     playBtn.addEventListener('click', () => {
         video.play().catch(error => console.error('Play failed:', error));
@@ -80,6 +81,13 @@ function setupVideoControls() {
         video.pause();
         playBtn.disabled = false;
         pauseBtn.disabled = true;
+    });
+
+    restartBtn.addEventListener('click', () => {
+        video.currentTime = 0;
+        video.play().catch(error => console.error('Restart failed:', error));
+        playBtn.disabled = true;
+        pauseBtn.disabled = false;
     });
 
     video.addEventListener('play', () => {
@@ -170,25 +178,30 @@ function setupLanguageSelector() {
  */
 function translatePage(targetLanguage) {
     try {
-        // Wait for Google Translate to be ready
+        // Check if Google Translate is loaded
         if (typeof google !== 'undefined' && google.translate) {
-            const select = document.querySelector('.goog-te-combo');
-            if (select) {
-                select.value = targetLanguage;
-                select.dispatchEvent(new Event('change'));
+            // Wait for the widget to be fully loaded
+            const checkForWidget = () => {
+                const select = document.querySelector('.goog-te-combo');
+                if (select) {
+                    // Widget is ready, set the language
+                    select.value = targetLanguage;
+                    select.dispatchEvent(new Event('change', { bubbles: true }));
 
-                // Store the selected language in localStorage
-                localStorage.setItem('selectedLanguage', targetLanguage);
+                    // Store the selected language in localStorage
+                    localStorage.setItem('selectedLanguage', targetLanguage);
+                    console.log('Translating page to:', targetLanguage);
+                } else {
+                    // Widget not ready yet, try again
+                    setTimeout(checkForWidget, 500);
+                }
+            };
 
-                console.log('Translating page to:', targetLanguage);
-            } else {
-                console.warn('Google Translate combo not found');
-                // Fallback: show message to user
-                showTranslationMessage(targetLanguage);
-            }
+            // Start checking for the widget
+            checkForWidget();
         } else {
             console.warn('Google Translate not loaded yet');
-            // Retry after a short delay
+            // Retry after a delay
             setTimeout(() => translatePage(targetLanguage), 1000);
         }
     } catch (error) {

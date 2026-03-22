@@ -24,8 +24,8 @@
     <div class="alpha-banner">
         <div class="nhsuk-width-container">
             <div class="alpha-banner-content">
-                <strong>Alpha Service:</strong> This is an early version of Find My Clinic. This is NOT an official NHS
-                service.
+                This is in <a href="https://www.gov.uk/service-manual/agile/stages-of-the-service-lifecycle.html"
+                    target="_blank" rel="noopener" class="alpha-link">alpha</a>. This is not a NHS service.
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@
     <main class="nhsuk-main-wrapper" id="main-content" role="main">
         <div class="nhsuk-width-container">
             <div class="nhsuk-panel nhsuk-panel--confirmation">
-                <h1 class="nhsuk-panel__title">Welcome Albert Dummy.<br>Information for your MSK Physiotherapy
+                <h1 class="nhsuk-panel__title">Welcome Joe Doe.<br>Information for your MSK Physiotherapy
                     appointment.</h1>
             </div>
 
@@ -115,86 +115,117 @@
                     <div id="section-2-content" class="accordion-content" style="display: none;">
                         <div class="accordion-body">
 
+                            <!-- Quick Actions Bar -->
+                            <div class="quick-actions-bar">
+                                <button class="nhsuk-button quick-action-btn" id="get-directions-btn">
+                                    📍 Get Directions to Hospital
+                                </button>
+                                <button class="nhsuk-button nhsuk-button--secondary quick-action-btn"
+                                    onclick="document.getElementById('walkthrough-video').scrollIntoView({behavior: 'smooth'})">
+                                    🎥 Watch Hospital Tour
+                                </button>
+                            </div>
+
                             <!-- Element 1: Directions Map with Geolocation -->
-                            <div class="getting-here-element">
-                                <h3>Element 1: Directions</h3>
-                                <p>Use the map below to get directions to Cardiff Royal Infirmary from your current
-                                    location.</p>
-                                <div id="directions-map" class="clinic-map"></div>
-                                <p><small>Click "Get Directions" button to enable location services and see directions
-                                        from your current location.</small></p>
-                                <button class="nhsuk-button nhsuk-u-margin-top-2" id="get-directions-btn">Get Directions
-                                    to Hospital</button>
+                            <div class="getting-here-card">
+                                <div class="card-header">
+                                    <h3 class="card-title white-text">Find Your Way Here</h3>
+                                    <p class="card-subtitle">Interactive map and directions to Cardiff Royal Infirmary
+                                    </p>
+                                </div>
+                                <div class="card-content">
+                                    <div id="directions-map" class="clinic-map"></div>
+                                    <div class="card-actions">
+                                        <p><small>Click "Get Directions" above to enable location services and see
+                                                personalized directions from your current location.</small></p>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Element 2: Hospital Layout & Video -->
-                            <div class="getting-here-element">
-                                <h3>Element 2: Hospital Layout & Walkthrough</h3>
-                                <p>Explore our hospital layout and watch a video walkthrough of key facilities.</p>
-
-                                <div class="hospital-layout-section">
-                                    <h4>Hospital Layout Map</h4>
-                                    <img src="cardiff-physio-plan.png"
-                                        alt="Hospital floor plan showing reception, waiting areas, and departments"
-                                        class="hospital-layout-image" />
-                                    <p><small>This is map of our hospital layout. For a detailed walkthrough,
-                                            watch the video below.</small></p>
+                            <div class="getting-here-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">🏥 Hospital Layout & Virtual Tour</h3>
+                                    <p class="card-subtitle">Explore our facilities and watch a guided walkthrough</p>
                                 </div>
-
-                                <div class="video-container">
-                                    <h4>Clinic Walkthrough Video</h4>
-
-                                    <video id="walkthrough-video" class="clinic-video" preload="metadata" tabindex="0">
-                                        <source src="walkthrough-video.mp4" type="video/mp4">
-                                        Your browser does not support the video tag. Please use a modern browser.
-                                    </video>
-
-                                    <div class="video-controls">
-                                        <button id="play-video-btn" class="nhsuk-button" type="button">Play
-                                            Video</button>
-                                        <button id="pause-video-btn" class="nhsuk-button nhsuk-button--secondary"
-                                            type="button" disabled>Pause Video</button>
+                                <div class="card-content">
+                                    <div class="hospital-layout-section">
+                                        <h4>📋 Hospital Floor Plan</h4>
+                                        <img src="cardiff-physio-plan.png"
+                                            alt="Hospital floor plan showing reception, waiting areas, and departments"
+                                            class="hospital-layout-image" />
+                                        <p><small>Overview of our hospital layout. Use the video below for a detailed
+                                                guided tour.</small></p>
                                     </div>
 
-                                    <p><small>Video showing our hospital layout and key facilities. No
-                                            advertisements.</small></p>
+                                    <div class="video-container">
+                                        <h4>🎬 Interactive Hospital Walkthrough</h4>
+
+                                        <video id="walkthrough-video" class="clinic-video" preload="metadata"
+                                            tabindex="0">
+                                            <source src="walkthrough-video.mp4" type="video/mp4">
+                                            Your browser does not support the video tag. Please use a modern browser.
+                                        </video>
+
+                                        <div class="video-controls">
+                                            <button id="play-video-btn" class="nhsuk-button" type="button">▶️ Play
+                                                Video</button>
+                                            <button id="pause-video-btn" class="nhsuk-button nhsuk-button--secondary"
+                                                type="button" disabled>⏸️ Pause Video</button>
+                                            <button id="restart-video-btn" class="nhsuk-button nhsuk-button--secondary"
+                                                type="button">🔄 Restart Video</button>
+                                        </div>
+
+                                        <p><small>Video showing our hospital layout and key facilities. No
+                                                advertisements.</small></p>
+                                    </div>
                                 </div>
                             </div>
 
                             <!-- Element 3: Contact & Sign-in Instructions -->
-                            <div class="getting-here-element">
-                                <h3>Element 3: Contact Details & Sign-in Instructions</h3>
-
-                                <div class="nhsuk-inset-text">
-                                    <h4>Contact Information</h4>
-                                    <p><strong>Cardiff Royal Infirmary</strong><br>
-                                        Newport Road<br>
-                                        Cardiff, CF24 3UJ</p>
-
-                                    <p><strong>Phone:</strong> 029 XXXX XXXX<br>
-                                        <strong>Email:</strong> info@cardi.wales.nhs.uk
-                                    </p>
+                            <div class="getting-here-card">
+                                <div class="card-header">
+                                    <h3 class="card-title">📞 Contact Information & Check-in</h3>
+                                    <p class="card-subtitle">How to reach us and what to do when you arrive</p>
                                 </div>
+                                <div class="card-content">
+                                    <div class="contact-grid">
+                                        <div class="contact-info">
+                                            <h4>📍 Hospital Address</h4>
+                                            <div class="nhsuk-inset-text">
+                                                <p><strong>Cardiff Royal Infirmary</strong><br>
+                                                    Newport Road<br>
+                                                    Cardiff, CF24 3UJ</p>
+                                                <p><strong>Phone:</strong> 029 XXXX XXXX<br>
+                                                    <strong>Email:</strong> info@cardi.wales.nhs.uk
+                                                </p>
+                                            </div>
+                                        </div>
 
-                                <details class="nhsuk-details">
-                                    <summary class="nhsuk-details__summary">
-                                        <span class="nhsuk-details__summary-text">
-                                            How to Use the Sign-in Machine
-                                        </span>
-                                    </summary>
-                                    <div class="nhsuk-details__text">
-                                        <ol class="nhsuk-list nhsuk-list--number">
-                                            <li>Look for the digital touch screen at the main entrance</li>
-                                            <li>Touch "Check In" on the screen</li>
-                                            <li>Enter your NHS number or date of birth</li>
-                                            <li>Select your clinic or department</li>
-                                            <li>The machine will print a receipt with your location</li>
-                                            <li>Follow the directions to your appointment area</li>
-                                        </ol>
-                                        <p><strong>If you need help:</strong> Staff at reception are always available to
-                                            assist you.</p>
+                                        <div class="checkin-info">
+                                            <h4>🖥️ Self-Service Check-in</h4>
+                                            <details class="nhsuk-details">
+                                                <summary class="nhsuk-details__summary">
+                                                    <span class="nhsuk-details__summary-text">
+                                                        How to use the digital check-in machine
+                                                    </span>
+                                                </summary>
+                                                <div class="nhsuk-details__text">
+                                                    <ol class="nhsuk-list nhsuk-list--number">
+                                                        <li>Look for the digital touch screen at the main entrance</li>
+                                                        <li>Touch "Check In" on the screen</li>
+                                                        <li>Enter your NHS number or date of birth</li>
+                                                        <li>Select your clinic or department</li>
+                                                        <li>The machine will print a receipt with your location</li>
+                                                        <li>Follow the directions to your appointment area</li>
+                                                    </ol>
+                                                    <p><strong>If you need help:</strong> Staff at reception are always
+                                                        available to assist you.</p>
+                                                </div>
+                                            </details>
+                                        </div>
                                     </div>
-                                </details>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -261,7 +292,7 @@
     <!-- Footer -->
     <footer role="contentinfo">
         <div class="nhsuk-width-container">
-            <p><small>Cardiff Royal Infirmary Patient Information Guide | Version 1.0</small></p>
+            <p><small>Find My Clinic Patient Information Guide | Version 1.2</small></p>
         </div>
     </footer>
 
@@ -283,8 +314,8 @@
     <script type="text/javascript"
         src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-    <!-- Hidden Google Translate element -->
-    <div id="google_translate_element" style="display: none;"></div>
+    <!-- Google Translate element (minimal styling) -->
+    <div id="google_translate_element" class="google-translate-container"></div>
 </body>
 
 </html>
