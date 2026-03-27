@@ -4,10 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Find My Clinic - Patient Guide</title>
+    <title>Find My Clinic</title>
 
-    <!-- NHS UK Frontend CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nhsuk-frontend@8.2.0/dist/nhsuk.min.css">
+    <!-- NHS UK Frontend CSS (v10) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nhsuk-frontend@10.4.2/dist/nhsuk/nhsuk-frontend.min.css">
+
+    <!-- NHS App Frontend CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nhsapp-frontend@5.0.3/dist/nhsapp-5.0.3.min.css">
 
     <!-- Leaflet CSS for map -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
@@ -31,10 +34,18 @@
     </div>
 
     <!-- Header -->
-    <header class="nhsuk-header" role="banner">
-        <div class="nhsuk-width-container nhsuk-header__container">
-            <div class="nhsuk-header__logo">
-                <span class="nhsuk-header__text">Find My Clinic</span>
+    <header class="nhsuk-header" data-module="nhsuk-header" role="banner">
+        <div class="nhsuk-header__container nhsuk-width-container">
+            <div class="nhsuk-header__service">
+                <a class="nhsuk-header__service-logo" href="/" aria-label="Find My Clinic homepage">
+                    <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40"
+                        width="100" focusable="false" role="img" aria-label="NHS">
+                        <title>NHS</title>
+                        <path fill="currentcolor"
+                            d="M200 0v80H0V0h200Zm-27.5 5.5c-14.5 0-29 5-29 22 0 10.2 7.7 13.5 14.7 16.3l.7.3c5.4 2 10.1 3.9 10.1 8.4 0 6.5-8.5 7.5-14 7.5s-12.5-1.5-16-3.5L135 70c5.5 2 13.5 3.5 20 3.5 15.5 0 32-4.5 32-22.5 0-19.5-25.5-16.5-25.5-25.5 0-5.5 5.5-6.5 12.5-6.5a35 35 0 0 1 14.5 3l4-13.5c-4.5-2-12-3-20-3Zm-131 2h-22l-14 65H22l9-45h.5l13.5 45h21.5l14-65H64l-9 45h-.5L42 7.5Zm63 0h-18l-13 65h17l6-28H117l-5.5 28H129l13.5-65H125L119.5 32h-20L105 7.5Z" />
+                    </svg>
+                    <span class="nhsuk-header__service-name">Find My Clinic</span>
+                </a>
             </div>
             <!-- Language Selector -->
             <div class="language-selector">
@@ -63,135 +74,115 @@
                     appointment.</h1>
             </div>
 
-            <!-- Accordion Container -->
-            <div class="accordion-container" role="region" aria-label="Patient Information">
+            <!-- Expander Group -->
+            <div class="nhsuk-expander-group">
 
                 <!-- Section 1: Welcome -->
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" aria-expanded="true" aria-controls="section-1-content">
-                            <span class="accordion-icon">▼</span>
-                            Welcome & What We Need You To Do
-                        </button>
-                    </h2>
-                    <div id="section-1-content" class="accordion-content" style="display: block;">
-                        <div class="accordion-body">
-                            <p>Welcome to Cardiff Royal Infirmary. We're here to provide you with excellent healthcare
-                                services in a comfortable and welcoming environment.</p>
+                <details class="nhsuk-details nhsuk-expander" open>
+                    <summary class="nhsuk-details__summary">
+                        <span class="nhsuk-details__summary-text">Welcome &amp; What We Need You To Do</span>
+                    </summary>
+                    <div class="nhsuk-details__text">
+                        <p>Welcome to Cardiff Royal Infirmary. We're here to provide you with excellent healthcare
+                            services in a comfortable and welcoming environment.</p>
 
-                            <h3>Before Your Visit</h3>
-                            <p>To help us serve you better, please:</p>
-                            <ul class="nhsuk-list nhsuk-list--bullet">
-                                <li>Arrive 10-15 minutes early to check in at reception</li>
-                                <li>Bring your NHS card and any relevant medical documents</li>
-                                <li>Let us know if you have any accessibility needs</li>
-                                <li>Use the sign-in machine at the main entrance (see Section 2 for instructions)</li>
-                            </ul>
+                        <h3>Before Your Visit</h3>
+                        <p>To help us serve you better, please:</p>
+                        <ul class="nhsuk-list nhsuk-list--bullet">
+                            <li>Arrive 10-15 minutes early to check in at reception</li>
+                            <li>Bring your NHS card and any relevant medical documents</li>
+                            <li>Let us know if you have any accessibility needs (see <a href="#accessibility-information" class="nhsuk-link">Accessibility Information</a>)</li>
+                            <li>Use the sign-in machine at the main entrance (see Section 2 for instructions)</li>
+                        </ul>
 
-                            <div class="nhsuk-inset-text">
-                                <span class="nhsuk-u-visually-hidden">Important: </span>
-                                <p><strong>Opening Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM</p>
-                                <p><strong>Phone:</strong> 029 XXXX XXXX</p>
-                                <p><strong>Address:</strong> Cardiff Royal Infirmary, Newport Road, Cardiff, CF24 3UJ
-                                </p>
-                            </div>
-
-                            <h3>What to Expect</h3>
-                            <p>During your visit, you'll check in at reception, wait in our comfortable waiting area,
-                                and then be called for your appointment. Our staff are here to help if you need any
-                                assistance.</p>
+                        <div class="nhsuk-inset-text">
+                            <span class="nhsuk-u-visually-hidden">Important: </span>
+                            <p><strong>Opening Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM</p>
+                            <p><strong>Phone:</strong> 029 XXXX XXXX</p>
+                            <p><strong>Address:</strong> Cardiff Royal Infirmary, Newport Road, Cardiff, CF24 3UJ</p>
                         </div>
+
+                        <h3>What to Expect</h3>
+                        <p>During your visit, you'll check in at reception, wait in our comfortable waiting area,
+                            and then be called for your appointment. Our staff are here to help if you need any
+                            assistance.</p>
                     </div>
-                </div>
+                </details>
 
                 <!-- Section 2: Getting Here -->
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" aria-expanded="false" aria-controls="section-2-content">
-                            <span class="accordion-icon">▶</span>
-                            Getting Here
-                        </button>
-                    </h2>
-                    <div id="section-2-content" class="accordion-content" style="display: none;">
-                        <div class="accordion-body">
+                <details class="nhsuk-details nhsuk-expander" data-section="getting-here">
+                    <summary class="nhsuk-details__summary">
+                        <span class="nhsuk-details__summary-text">Getting Here</span>
+                    </summary>
+                    <div class="nhsuk-details__text">
 
-                            <!-- Quick Actions Bar -->
-                            <div class="quick-actions-bar">
-                                <button class="nhsuk-button quick-action-btn" id="get-directions-btn">
-                                    📍 Get Directions to Hospital
-                                </button>
-                                <button class="nhsuk-button nhsuk-button--secondary quick-action-btn"
-                                    onclick="document.getElementById('walkthrough-video').scrollIntoView({behavior: 'smooth'})">
-                                    🎥 Watch Hospital Tour
-                                </button>
-                            </div>
+                        <!-- Quick Actions Bar -->
+                        <div class="quick-actions-bar">
+                            <button class="nhsuk-button nhsapp-button" id="get-directions-btn">
+                                Get Directions to Hospital
+                            </button>
+                        </div>
 
-                            <!-- Element 1: Directions Map with Geolocation -->
-                            <div class="getting-here-card">
-                                <div class="card-header">
-                                    <h3 class="card-title white-text">Find Your Way Here</h3>
-                                    <p class="card-subtitle">Interactive map and directions to Cardiff Royal Infirmary
-                                    </p>
-                                </div>
-                                <div class="card-content">
+                        <!-- Card 1: Directions Map -->
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h3 class="nhsapp-card__title">Find Your Way Here</h3>
+                                    <p>Interactive map and directions to Cardiff Royal Infirmary</p>
                                     <div id="directions-map" class="clinic-map"></div>
-                                    <div class="card-actions">
-                                        <p><small>Click "Get Directions" above to enable location services and see
-                                                personalized directions from your current location.</small></p>
-                                    </div>
+                                    <p><small>Click "Get Directions" above to enable location services and see
+                                            personalised directions from your current location.</small></p>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Element 2: Hospital Layout & Video -->
-                            <div class="getting-here-card">
-                                <div class="card-header">
-                                    <h3 class="card-title">🏥 Hospital Layout & Virtual Tour</h3>
-                                    <p class="card-subtitle">Explore our facilities and watch a guided walkthrough</p>
-                                </div>
-                                <div class="card-content">
-                                    <div class="hospital-layout-section">
-                                        <h4>📋 Hospital Floor Plan</h4>
-                                        <img src="cardiff-physio-plan.png"
-                                            alt="Hospital floor plan showing reception, waiting areas, and departments"
-                                            class="hospital-layout-image" />
-                                        <p><small>Overview of our hospital layout. Use the video below for a detailed
-                                                guided tour.</small></p>
-                                    </div>
+                        <!-- Card 2: Hospital Layout & Video -->
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h3 class="nhsapp-card__title">Hospital Layout &amp; Virtual Tour</h3>
+                                    <p>Explore our facilities and watch a guided walkthrough</p>
+
+                                    <h4>Hospital Floor Plan</h4>
+                                    <img src="cardiff-physio-plan.png"
+                                        alt="Hospital floor plan showing reception, waiting areas, and departments"
+                                        class="hospital-layout-image" />
+                                    <p><small>Overview of our hospital layout. Use the video below for a detailed
+                                            guided tour.</small></p>
 
                                     <div class="video-container">
-                                        <h4>🎬 Interactive Hospital Walkthrough</h4>
-
+                                        <h4>Interactive Hospital Walkthrough</h4>
                                         <video id="walkthrough-video" class="clinic-video" preload="metadata"
                                             tabindex="0">
                                             <source src="walkthrough-video.mp4" type="video/mp4">
                                             Your browser does not support the video tag. Please use a modern browser.
                                         </video>
-
                                         <div class="video-controls">
-                                            <button id="play-video-btn" class="nhsuk-button" type="button">▶️ Play
-                                                Video</button>
-                                            <button id="pause-video-btn" class="nhsuk-button nhsuk-button--secondary"
-                                                type="button" disabled>⏸️ Pause Video</button>
-                                            <button id="restart-video-btn" class="nhsuk-button nhsuk-button--secondary"
-                                                type="button">🔄 Restart Video</button>
+                                            <button id="play-video-btn" class="nhsuk-button nhsapp-button"
+                                                type="button">Play Video</button>
+                                            <button id="pause-video-btn"
+                                                class="nhsuk-button nhsapp-button nhsuk-button--secondary" type="button"
+                                                disabled>Pause Video</button>
+                                            <button id="restart-video-btn"
+                                                class="nhsuk-button nhsapp-button nhsuk-button--secondary video-btn-restart"
+                                                type="button" disabled>Restart Video</button>
                                         </div>
-
                                         <p><small>Video showing our hospital layout and key facilities. No
                                                 advertisements.</small></p>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Element 3: Contact & Sign-in Instructions -->
-                            <div class="getting-here-card">
-                                <div class="card-header">
-                                    <h3 class="card-title">📞 Contact Information & Check-in</h3>
-                                    <p class="card-subtitle">How to reach us and what to do when you arrive</p>
-                                </div>
-                                <div class="card-content">
+                        <!-- Card 3: Contact & Check-in -->
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h3 class="nhsapp-card__title">Contact Information &amp; Check-in</h3>
+                                    <p>How to reach us and what to do when you arrive</p>
                                     <div class="contact-grid">
                                         <div class="contact-info">
-                                            <h4>📍 Hospital Address</h4>
+                                            <h4>Hospital Address</h4>
                                             <div class="nhsuk-inset-text">
                                                 <p><strong>Cardiff Royal Infirmary</strong><br>
                                                     Newport Road<br>
@@ -203,7 +194,7 @@
                                         </div>
 
                                         <div class="checkin-info">
-                                            <h4>🖥️ Self-Service Check-in</h4>
+                                            <h4>Self-Service Check-in</h4>
                                             <details class="nhsuk-details">
                                                 <summary class="nhsuk-details__summary">
                                                     <span class="nhsuk-details__summary-text">
@@ -228,75 +219,99 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
-                </div>
+                </details>
 
                 <!-- Section 3: Additional Resources -->
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" aria-expanded="false" aria-controls="section-3-content">
-                            <span class="accordion-icon">▶</span>
-                            Additional Resources
-                        </button>
-                    </h2>
-                    <div id="section-3-content" class="accordion-content" style="display: none;">
-                        <div class="accordion-body">
-                            <h3>Additional Resources</h3>
+                <details class="nhsuk-details nhsuk-expander">
+                    <summary class="nhsuk-details__summary">
+                        <span class="nhsuk-details__summary-text">Additional Resources</span>
+                    </summary>
+                    <div class="nhsuk-details__text">
 
-                            <div class="resource-item">
-                                <h4>Information about the service in the hospital</h4>
-                                <p>Learn more about our Musculoskeletal Physiotherapy (MSK) department and the services
-                                    we provide.</p>
-                                <p><a href="https://cavuhb.nhs.wales/our-services/physiotherapy/musculoskeletal-physiotherapy-msk/department-information/"
-                                        class="nhsuk-link" target="_blank" rel="noopener">Visit Cardiff and Vale
-                                        University Health Board MSK Physiotherapy page <span
-                                            class="nhsuk-u-visually-hidden">(opens in new window)</span></a></p>
-                            </div>
-
-                            <div class="resource-item">
-                                <h4>Information about what to expect</h4>
-                                <p>Find out what to expect during your physiotherapy appointment and how to prepare.</p>
-                                <p><a href="https://keepingmewell.com/services/what-is-physiotherapy/im-attending/"
-                                        class="nhsuk-link" target="_blank" rel="noopener">Read about what to expect at
-                                        your appointment <span class="nhsuk-u-visually-hidden">(opens in new
-                                            window)</span></a></p>
-                            </div>
-
-                            <div class="resource-item">
-                                <h4>Accessibility Information</h4>
-                                <div class="nhsuk-inset-text">
-                                    <span class="nhsuk-u-visually-hidden">Information: </span>
-                                    <p><strong>Cardiff Royal Infirmary Accessibility Features:</strong></p>
-                                    <ul class="nhsuk-list nhsuk-list--bullet">
-                                        <li>Wheelchair accessible entrance with automatic doors</li>
-                                        <li>Lift access to all floors</li>
-                                        <li>Accessible toilets on all levels</li>
-                                        <li>Hearing loop systems in main reception and waiting areas</li>
-                                        <li>Visual aids and large print information available</li>
-                                        <li>Assistance dogs welcome throughout the hospital</li>
-                                        <li>Accessible parking spaces available</li>
-                                        <li>Staff trained to assist patients with disabilities</li>
-                                    </ul>
-                                    <p>For specific accessibility requirements, please contact us in advance so we can
-                                        arrange appropriate support.</p>
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h4>Information about the service in the hospital</h4>
+                                    <p>Learn more about our Musculoskeletal Physiotherapy (MSK) department and the
+                                        services we provide.</p>
+                                    <p><a href="https://cavuhb.nhs.wales/our-services/physiotherapy/musculoskeletal-physiotherapy-msk/department-information/"
+                                            class="nhsuk-link" target="_blank" rel="noopener">Visit Cardiff and Vale
+                                            University Health Board MSK Physiotherapy page <span
+                                                class="nhsuk-u-visually-hidden">(opens in new window)</span></a></p>
                                 </div>
                             </div>
                         </div>
+
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h4>Information about what to expect</h4>
+                                    <p>Find out what to expect during your physiotherapy appointment and how to
+                                        prepare.</p>
+                                    <p><a href="https://keepingmewell.com/services/what-is-physiotherapy/im-attending/"
+                                            class="nhsuk-link" target="_blank" rel="noopener">Read about what to expect
+                                            at your appointment <span class="nhsuk-u-visually-hidden">(opens in new
+                                                window)</span></a></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nhsapp-card">
+                            <div class="nhsapp-card__container">
+                                <div class="nhsapp-card__content">
+                                    <h4 id="accessibility-information">Accessibility Information</h4>
+                                    <div class="nhsuk-inset-text">
+                                        <span class="nhsuk-u-visually-hidden">Information: </span>
+                                        <p><strong>Cardiff Royal Infirmary Accessibility Features:</strong></p>
+                                        <ul class="nhsuk-list nhsuk-list--bullet">
+                                            <li>Wheelchair accessible entrance with automatic doors</li>
+                                            <li>Lift access to all floors</li>
+                                            <li>Accessible toilets on all levels</li>
+                                            <li>Hearing loop systems in main reception and waiting areas</li>
+                                            <li>Visual aids and large print information available</li>
+                                            <li>Assistance dogs welcome throughout the hospital</li>
+                                            <li>Accessible parking spaces available</li>
+                                            <li>Staff trained to assist patients with disabilities</li>
+                                        </ul>
+                                        <p>For specific accessibility requirements, please contact us in advance so we
+                                            can arrange appropriate support.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
-                </div>
+                </details>
 
             </div>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer role="contentinfo">
+    <footer class="nhsuk-footer" role="contentinfo">
         <div class="nhsuk-width-container">
-            <p><small>Find My Clinic Patient Information Guide | Version 1.2</small></p>
+            <div class="nhsuk-footer__meta">
+                <h2 class="nhsuk-u-visually-hidden">Support links</h2>
+                <ul class="nhsuk-footer__list">
+                    <li class="nhsuk-footer__list-item">
+                        <a class="nhsuk-footer__list-item-link" href="#">Accessibility statement</a>
+                    </li>
+                    <li class="nhsuk-footer__list-item">
+                        <a class="nhsuk-footer__list-item-link" href="#">Privacy policy</a>
+                    </li>
+                    <li class="nhsuk-footer__list-item">
+                        <a class="nhsuk-footer__list-item-link" href="#">Contact us</a>
+                    </li>
+                </ul>
+                <p class="nhsuk-footer__copyright">&copy; Find My Clinic Patient Information Guide</p>
+            </div>
         </div>
     </footer>
 
     <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/nhsuk-frontend@10.4.2/dist/nhsuk/nhsuk.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="js/script.js"></script>
 

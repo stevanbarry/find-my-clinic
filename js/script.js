@@ -14,7 +14,7 @@ const HOSPITAL_LOCATION = {
 let directionsMap = null;
 
 document.addEventListener('DOMContentLoaded', function () {
-    initializeAccordion();
+    setupExpanderMapInit();
     setupGeolocationButton();
     setupLanguageSelector();
     setupVideoControls();
@@ -22,38 +22,16 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 /**
- * Initialize Accordion Functionality
+ * Initialize map when the Getting Here expander is opened
  */
-function initializeAccordion() {
-    const accordionButtons = document.querySelectorAll('.accordion-button');
+function setupExpanderMapInit() {
+    const gettingHereDetails = document.querySelector('details[data-section="getting-here"]');
+    if (!gettingHereDetails) return;
 
-    accordionButtons.forEach(button => {
-        button.addEventListener('click', function () {
-            const isExpanded = this.getAttribute('aria-expanded') === 'true';
-            const contentId = this.getAttribute('aria-controls');
-            const content = document.getElementById(contentId);
-
-            // Close all other accordions
-            accordionButtons.forEach(otherButton => {
-                if (otherButton !== this) {
-                    otherButton.setAttribute('aria-expanded', 'false');
-                    const otherId = otherButton.getAttribute('aria-controls');
-                    const otherContent = document.getElementById(otherId);
-                    otherContent.style.display = 'none';
-                }
-            });
-
-            // Toggle current accordion
-            this.setAttribute('aria-expanded', !isExpanded);
-            content.style.display = isExpanded ? 'none' : 'block';
-
-            // Initialize map if opening the Getting Here section
-            if (!isExpanded && contentId === 'section-2-content') {
-                setTimeout(() => {
-                    initializeDirectionsMap();
-                }, 100);
-            }
-        });
+    gettingHereDetails.addEventListener('toggle', function () {
+        if (this.open) {
+            setTimeout(() => initializeDirectionsMap(), 100);
+        }
     });
 }
 function setupGeolocationButton() {
@@ -71,41 +49,44 @@ function setupVideoControls() {
 
     if (!video || !playBtn || !pauseBtn || !restartBtn) return;
 
+    function syncVideoButtons() {
+        playBtn.disabled = !video.paused && !video.ended;
+        pauseBtn.disabled = video.paused || video.ended;
+        restartBtn.disabled = video.currentTime <= 0;
+    }
+
     playBtn.addEventListener('click', () => {
         video.play().catch(error => console.error('Play failed:', error));
-        playBtn.disabled = true;
-        pauseBtn.disabled = false;
+        syncVideoButtons();
     });
 
     pauseBtn.addEventListener('click', () => {
         video.pause();
-        playBtn.disabled = false;
-        pauseBtn.disabled = true;
+        syncVideoButtons();
     });
 
     restartBtn.addEventListener('click', () => {
         video.currentTime = 0;
         video.play().catch(error => console.error('Restart failed:', error));
-        playBtn.disabled = true;
-        pauseBtn.disabled = false;
+        syncVideoButtons();
     });
 
     video.addEventListener('play', () => {
-        playBtn.disabled = true;
-        pauseBtn.disabled = false;
+        syncVideoButtons();
     });
 
     video.addEventListener('pause', () => {
-        if (video.currentTime < video.duration) {
-            playBtn.disabled = false;
-            pauseBtn.disabled = true;
-        }
+        syncVideoButtons();
     });
 
     video.addEventListener('ended', () => {
-        playBtn.disabled = false;
-        pauseBtn.disabled = true;
+        syncVideoButtons();
     });
+
+    video.addEventListener('timeupdate', syncVideoButtons);
+    video.addEventListener('loadedmetadata', syncVideoButtons);
+
+    syncVideoButtons();
 }
 /**
  * Initialize Directions Map with Geolocation
