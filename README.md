@@ -109,3 +109,4 @@ Before production use, you should add:
 
 - Status: Prototype
 - Last updated: March 2026
+- This prototype was joint winner of NHS Health Hack #30 in Cardiff.
