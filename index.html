@@ -37,7 +37,7 @@
     <header class="nhsuk-header" data-module="nhsuk-header" role="banner">
         <div class="nhsuk-header__container nhsuk-width-container">
             <div class="nhsuk-header__service">
-                <a class="nhsuk-header__service-logo" href="/" aria-label="Find My Clinic homepage">
+                <a class="nhsuk-header__service-logo" href="" aria-label="Find My Clinic homepage">
                     <svg class="nhsuk-header__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" height="40"
                         width="100" focusable="false" role="img" aria-label="NHS">
                         <title>NHS</title>
@@ -70,8 +70,40 @@
     <main class="nhsuk-main-wrapper" id="main-content" role="main">
         <div class="nhsuk-width-container">
             <div class="nhsuk-panel nhsuk-panel--confirmation">
-                <h1 class="nhsuk-panel__title">Welcome Joe Doe.<br>Information for your MSK Physiotherapy
-                    appointment.</h1>
+                <h1 class="nhsuk-panel__title">Welcome Joe Doe.<br>Your appointment details for MSK Physiotherapy.</h1>
+            </div>
+
+            <div class="nhsapp-card nhsapp-card--secondary appointment-summary" role="region"
+                aria-label="Appointment details">
+                <div class="nhsapp-card__container">
+                    <div class="nhsapp-card__content">
+                        <dl class="nhsuk-summary-list">
+                            <div class="nhsuk-summary-list__row">
+                                <dt class="nhsuk-summary-list__key">Service</dt>
+                                <dd class="nhsuk-summary-list__value">MSK Physiotherapy appointment</dd>
+                            </div>
+                            <div class="nhsuk-summary-list__row">
+                                <dt class="nhsuk-summary-list__key">Date</dt>
+                                <dd class="nhsuk-summary-list__value">23rd March</dd>
+                            </div>
+                            <div class="nhsuk-summary-list__row">
+                                <dt class="nhsuk-summary-list__key">Time</dt>
+                                <dd class="nhsuk-summary-list__value">11:00 AM</dd>
+                            </div>
+                        </dl>
+                        <div class="appointment-actions">
+                            <a id="add-calendar-link" class="nhsuk-link" href="#">Add this appointment to a calendar</a>
+                            <a id="notify-clinic-link" class="nhsuk-link" href="#">Set an alert on your device</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nhsuk-warning-callout" role="note" aria-label="Service disclaimer">
+                <h3 class="nhsuk-warning-callout__label">Important</h3>
+                <p>This is a prototype and is not currently connected to a live NHS booking system.</p>
+                <p>Appointment, translation, calendar, and notification details shown here are for demonstration only.
+                </p>
             </div>
 
             <!-- Expander Group -->
@@ -91,7 +123,9 @@
                         <ul class="nhsuk-list nhsuk-list--bullet">
                             <li>Arrive 10-15 minutes early to check in at reception</li>
                             <li>Bring your NHS card and any relevant medical documents</li>
-                            <li>Let us know if you have any accessibility needs (see <a href="#accessibility-information" class="nhsuk-link">Accessibility Information</a>)</li>
+                            <li>Let us know if you have any accessibility needs (see <a
+                                    href="#accessibility-information" class="nhsuk-link">Accessibility Information</a>)
+                            </li>
                             <li>Use the sign-in machine at the main entrance (see Section 2 for instructions)</li>
                         </ul>
 
@@ -305,7 +339,8 @@
                         <a class="nhsuk-footer__list-item-link" href="#">Contact us</a>
                     </li>
                 </ul>
-                <p class="nhsuk-footer__copyright">&copy; Find My Clinic Patient Information Guide</p>
+                <p class="nhsuk-footer__copyright">&copy; Find My Clinic Patient Information Guide by SteAnne | Joint
+                    winner in NHS HealthHack #30 </p>
             </div>
         </div>
     </footer>
@@ -314,23 +349,6 @@
     <script src="https://cdn.jsdelivr.net/npm/nhsuk-frontend@10.4.2/dist/nhsuk/nhsuk.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
     <script src="js/script.js"></script>
-
-    <!-- Google Translate Widget -->
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'en',
-                includedLanguages: 'en,cy,ar,ur,pl,zh-CN,so,bn,hi,pa',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-    </script>
-    <script type="text/javascript"
-        src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <!-- Google Translate element (minimal styling) -->
-    <div id="google_translate_element" class="google-translate-container"></div>
 </body>
 
 </html>

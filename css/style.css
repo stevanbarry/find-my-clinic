@@ -76,6 +76,23 @@
     margin-top: 0;
 }
 
+.appointment-summary {
+    margin-top: 20px;
+    background-color: #ffffff;
+    border: 2px solid #98a4ae;
+}
+
+.appointment-summary .nhsuk-summary-list {
+    margin-bottom: 0;
+}
+
+.appointment-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
 /* ===== QUICK ACTIONS BAR ===== */
 
 .quick-actions-bar {

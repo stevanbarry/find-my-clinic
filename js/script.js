@@ -11,11 +11,41 @@ const HOSPITAL_LOCATION = {
     address: "Newport Road, Cardiff, CF24 3UJ"
 };
 
+const APPOINTMENT_DETAILS = {
+    title: 'MSK Physiotherapy appointment',
+    start: '2026-03-23T11:00:00',
+    end: '2026-03-23T11:45:00',
+    location: 'Cardiff Royal Infirmary, Newport Road, Cardiff, CF24 3UJ',
+    description: 'MSK Physiotherapy appointment at Cardiff Royal Infirmary.'
+};
+
 let directionsMap = null;
+const TRANSLATION_CACHE_KEY = 'translationCache';
+const TRANSLATABLE_SELECTOR = [
+    '.alpha-banner-content',
+    '.language-label',
+    '.nhsuk-panel__title',
+    '.nhsuk-details__summary-text',
+    '.nhsuk-details__text p',
+    '.nhsuk-details__text li',
+    '.nhsuk-details__text h3',
+    '.nhsuk-details__text h4',
+    '.nhsapp-card__title',
+    '.nhsuk-summary-list__key',
+    '.nhsuk-summary-list__value',
+    '.appointment-actions a',
+    '.video-controls button',
+    '.quick-actions-bar button',
+    '.nhsuk-footer__list-item-link',
+    '.nhsuk-footer__copyright'
+].join(', ');
+
+let translationCache = loadTranslationCache();
 
 document.addEventListener('DOMContentLoaded', function () {
     setupExpanderMapInit();
     setupGeolocationButton();
+    setupAppointmentActions();
     setupLanguageSelector();
     setupVideoControls();
     logPageLoad();
@@ -39,6 +69,92 @@ function setupGeolocationButton() {
     if (!button) return;
 
     button.addEventListener('click', getDirectionsFromUserLocation);
+}
+
+function setupAppointmentActions() {
+    const addCalendarLink = document.getElementById('add-calendar-link');
+    const notifyClinicLink = document.getElementById('notify-clinic-link');
+
+    if (addCalendarLink) {
+        const icsBlob = new Blob([buildIcsContent()], { type: 'text/calendar;charset=utf-8' });
+        const icsUrl = URL.createObjectURL(icsBlob);
+        addCalendarLink.href = icsUrl;
+        addCalendarLink.setAttribute('download', 'clinic-appointment.ics');
+    }
+
+    if (notifyClinicLink) {
+        notifyClinicLink.addEventListener('click', async function (event) {
+            event.preventDefault();
+            await sendDeviceNotification();
+        });
+    }
+}
+
+function formatIcsDate(dateInput) {
+    const date = new Date(dateInput);
+    const year = date.getUTCFullYear();
+    const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+    const day = String(date.getUTCDate()).padStart(2, '0');
+    const hour = String(date.getUTCHours()).padStart(2, '0');
+    const minute = String(date.getUTCMinutes()).padStart(2, '0');
+    const second = String(date.getUTCSeconds()).padStart(2, '0');
+    return `${year}${month}${day}T${hour}${minute}${second}Z`;
+}
+
+function escapeIcsText(value) {
+    return value
+        .replace(/\\/g, '\\\\')
+        .replace(/\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+}
+
+function buildIcsContent() {
+    const uid = `clinic-${Date.now()}@findmyclinic`;
+    const dtStamp = formatIcsDate(new Date().toISOString());
+    const dtStart = formatIcsDate(APPOINTMENT_DETAILS.start);
+    const dtEnd = formatIcsDate(APPOINTMENT_DETAILS.end);
+
+    return [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Find My Clinic//EN',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${dtStamp}`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${escapeIcsText(APPOINTMENT_DETAILS.title)}`,
+        `DESCRIPTION:${escapeIcsText(APPOINTMENT_DETAILS.description)}`,
+        `LOCATION:${escapeIcsText(APPOINTMENT_DETAILS.location)}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+    ].join('\r\n');
+}
+
+async function sendDeviceNotification() {
+    if (!('Notification' in window)) {
+        alert('Notifications are not supported in this browser.');
+        return;
+    }
+
+    let permission = Notification.permission;
+    if (permission === 'default') {
+        permission = await Notification.requestPermission();
+    }
+
+    if (permission !== 'granted') {
+        alert('Notification permission is not enabled for this site.');
+        return;
+    }
+
+    const body = `${APPOINTMENT_DETAILS.title} on 23rd March at 11:00 AM. ${APPOINTMENT_DETAILS.location}`;
+    const notification = new Notification('Clinic appointment reminder', {
+        body,
+        tag: 'clinic-appointment'
+    });
+
+    setTimeout(() => notification.close(), 10000);
 }
 
 function setupVideoControls() {
@@ -155,46 +271,112 @@ function setupLanguageSelector() {
 }
 
 /**
- * Translate the page using Google Translate
+ * Mark all translatable elements with their original English text.
  */
-function translatePage(targetLanguage) {
+function markTranslatableElements() {
+    const elements = document.querySelectorAll(TRANSLATABLE_SELECTOR);
+    elements.forEach(element => {
+        if (!element.dataset.originalText) {
+            element.dataset.originalText = element.textContent.trim();
+        }
+    });
+}
+
+/**
+ * Translate the page using API-based text replacement while keeping existing UI.
+ */
+async function translatePage(targetLanguage) {
+    markTranslatableElements();
+    localStorage.setItem('selectedLanguage', targetLanguage);
+
+    if (targetLanguage === 'en') {
+        restoreOriginalText();
+        return;
+    }
+
+    const elements = Array.from(document.querySelectorAll(TRANSLATABLE_SELECTOR));
+    const translationMap = new Map();
+    const uniqueTexts = [...new Set(elements
+        .map(element => (element.dataset.originalText || '').trim())
+        .filter(Boolean))];
+    let failedCount = 0;
+
+    showTranslationMessage(targetLanguage, true);
+
+    for (const sourceText of uniqueTexts) {
+        try {
+            const translated = await translateText(sourceText, targetLanguage);
+            if (translated) {
+                translationMap.set(sourceText, translated);
+            }
+        } catch (error) {
+            failedCount += 1;
+            console.warn('Failed to translate text block:', sourceText, error);
+        }
+    }
+
+    for (const element of elements) {
+        const sourceText = (element.dataset.originalText || '').trim();
+        const translated = translationMap.get(sourceText);
+        if (translated) {
+            element.textContent = translated;
+        }
+    }
+
     try {
-        // Check if Google Translate is loaded
-        if (typeof google !== 'undefined' && google.translate) {
-            // Wait for the widget to be fully loaded
-            const checkForWidget = () => {
-                const select = document.querySelector('.goog-te-combo');
-                if (select) {
-                    // Widget is ready, set the language
-                    select.value = targetLanguage;
-                    select.dispatchEvent(new Event('change', { bubbles: true }));
-
-                    // Store the selected language in localStorage
-                    localStorage.setItem('selectedLanguage', targetLanguage);
-                    console.log('Translating page to:', targetLanguage);
-                } else {
-                    // Widget not ready yet, try again
-                    setTimeout(checkForWidget, 500);
-                }
-            };
-
-            // Start checking for the widget
-            checkForWidget();
+        if (failedCount === 0) {
+            showTranslationMessage(targetLanguage, false, true);
         } else {
-            console.warn('Google Translate not loaded yet');
-            // Retry after a delay
-            setTimeout(() => translatePage(targetLanguage), 1000);
+            showTranslationMessage(targetLanguage, false, false);
         }
     } catch (error) {
         console.error('Translation error:', error);
-        showTranslationMessage(targetLanguage);
+        showTranslationMessage(targetLanguage, false, false);
     }
 }
 
 /**
- * Show translation message when Google Translate isn't available
+ * Restore original page text saved in data-original-text.
  */
-function showTranslationMessage(language) {
+function restoreOriginalText() {
+    const elements = document.querySelectorAll(TRANSLATABLE_SELECTOR);
+    elements.forEach(element => {
+        if (element.dataset.originalText) {
+            element.textContent = element.dataset.originalText;
+        }
+    });
+}
+
+/**
+ * Translate a single text block with cache.
+ */
+async function translateText(sourceText, targetLanguage) {
+    const cacheKey = `${targetLanguage}:${sourceText}`;
+    if (translationCache[cacheKey]) {
+        return translationCache[cacheKey];
+    }
+
+    const endpoint = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(sourceText)}&langpair=en|${encodeURIComponent(targetLanguage)}`;
+    const response = await fetch(endpoint);
+    if (!response.ok) {
+        throw new Error(`Translation request failed with status ${response.status}`);
+    }
+
+    const data = await response.json();
+    const translatedText = data?.responseData?.translatedText;
+    if (!translatedText) {
+        throw new Error('No translated text returned from service');
+    }
+
+    translationCache[cacheKey] = translatedText;
+    saveTranslationCache();
+    return translatedText;
+}
+
+/**
+ * Show translation status message.
+ */
+function showTranslationMessage(language, inProgress = false, isSuccess = null) {
     const languageNames = {
         'en': 'English',
         'cy': 'Cymraeg (Welsh)',
@@ -208,29 +390,64 @@ function showTranslationMessage(language) {
         'pa': 'ਪੰਜਾਬੀ (Punjabi)'
     };
 
-    const message = `Translation to ${languageNames[language] || language} is being processed. If the page doesn't translate automatically, please refresh and try again.`;
+    const existingMessage = document.getElementById('translation-status-message');
+    if (existingMessage) {
+        existingMessage.remove();
+    }
 
-    // Create a temporary notification
+    let message = `Translating page to ${languageNames[language] || language}...`;
+    let containerStyle = 'background-color: #fff3cd; border-color: #ffeaa7; margin: 16px 0;';
+
+    if (!inProgress && isSuccess === true) {
+        message = `Translation to ${languageNames[language] || language} is complete.`;
+        containerStyle = 'background-color: #eef7ee; border-color: #00703c; margin: 16px 0;';
+    }
+
+    if (!inProgress && isSuccess === false) {
+        message = `Some text could not be translated right now. Please try again in a moment.`;
+        containerStyle = 'background-color: #fef3f2; border-color: #d5281b; margin: 16px 0;';
+    }
+
+    if (!inProgress && isSuccess === null) {
+        return;
+    }
+
     const notification = document.createElement('div');
+    notification.id = 'translation-status-message';
     notification.className = 'translation-notification';
     notification.innerHTML = `
-        <div class="nhsuk-inset-text" style="background-color: #fff3cd; border-color: #ffeaa7; margin: 16px 0;">
+        <div class="nhsuk-inset-text" style="${containerStyle}">
             <span class="nhsuk-u-visually-hidden">Information: </span>
             <p><strong>Translation Notice:</strong> ${message}</p>
         </div>
     `;
 
-    // Insert at the top of main content
     const mainContent = document.getElementById('main-content');
     if (mainContent) {
         mainContent.insertBefore(notification, mainContent.firstChild);
 
-        // Remove notification after 10 seconds
         setTimeout(() => {
             if (notification.parentNode) {
                 notification.parentNode.removeChild(notification);
             }
-        }, 10000);
+        }, inProgress ? 20000 : 6000);
+    }
+}
+
+function loadTranslationCache() {
+    try {
+        const rawCache = localStorage.getItem(TRANSLATION_CACHE_KEY);
+        return rawCache ? JSON.parse(rawCache) : {};
+    } catch {
+        return {};
+    }
+}
+
+function saveTranslationCache() {
+    try {
+        localStorage.setItem(TRANSLATION_CACHE_KEY, JSON.stringify(translationCache));
+    } catch (error) {
+        console.warn('Failed to persist translation cache:', error);
     }
 }
 
@@ -243,10 +460,10 @@ function restoreSelectedLanguage() {
         const languageSelect = document.getElementById('language-select');
         if (languageSelect) {
             languageSelect.value = savedLanguage;
-            // Delay translation to ensure Google Translate is loaded
+            // Delay translation to ensure the page is fully rendered.
             setTimeout(() => {
                 translatePage(savedLanguage);
-            }, 2000);
+            }, 300);
         }
     }
 }
